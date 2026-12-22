@@ -33,3 +33,9 @@ them as approval. Run commands from the repository root. Review proposed command
 The CLI prints context for manual transfer. It never invokes a paid model, pushes or merges.
 Configure repository access independently in each cloud service. Optional CI command is
 node --test sdd/cli.test.mjs followed by node sdd/cli.mjs status.
+
+### Agent shortcuts
+
+Use sdd-plan, sdd-build, sdd-qa, sdd-review or sdd-handoff in either agent.
+One model can complete all work. Review and handoff are optional, in any order.
+The CLI works even when review.md is absent.

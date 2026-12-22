@@ -6,8 +6,8 @@ const templates = {
   prd: '# Problem and audience\nTODO\n## Outcome, exclusions and assumptions\nTODO\n## AC-1\nTODO',
   techspec: '# Draft\n## Contracts, invariants and risks\nTODO\n## AC-1\nTODO\n## Rollout and rollback\nTODO',
   qa: '# Pending\n## AC-1\nSetup, action, expected, observed, evidence and result: TODO',
-  review: '# Independent reviews\n## Spec\nPending\n## Code\nPending\n## Findings and resolution\n',
-  handoff: '# Writer and base\nTODO\n## Decisions and approval\nPending\n## Completed, blocked and next role\nTODO'
+  review: '# Optional reviews\n## Spec\nPending\n## Code\nPending\n## Findings and resolution\n',
+  handoff: '# Writer and base\nTODO\n## Decisions and next steps\nPending\n## Completed, blocked and next role\nTODO'
 }
 const read = path => readFileSync(path,'utf8')
 const ensure = (ok,msg) => { if (!ok) throw Error(msg) }
@@ -52,6 +52,7 @@ export function run(cmd='status', name, sha) {
   ensure(['plan','status','handoff','check'].includes(cmd),'Unknown command')
   const docs={}
   for (const key of Object.keys(templates)) {
+    if (key==='review') continue
     docs[key]=read(dir+'/'+key+'.md')
     ensure(docs[key].trim(),'Empty '+key)
   }

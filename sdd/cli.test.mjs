@@ -18,6 +18,7 @@ test('draft and coverage',()=>{
     process.chdir(temp)
     assert.throws(()=>run('new','../bad'))
     run('new','cart')
+    rmSync('tasks/cart/review.md')
     run('status')
     assert.throws(()=>run('new','cart'))
     writeFileSync('tasks/cart/qa.md','AC-2')
